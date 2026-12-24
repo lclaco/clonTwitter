@@ -3,13 +3,9 @@ class TweetsController < ApplicationController
 
   # GET /tweets or /tweets.json
   def index
-    @tweets = Tweet.all
-    if params[:query_text].present?
-      @tweets = @tweets.search_full_text(params[:query_text])
-      @pagy, @tweets = pagy(@tweets.search_full_text(params[:query_text]))
-    else
-      @pagy, @tweets = pagy(Tweet.all)
-    end
+    tweets = Tweet.all
+    tweets = tweets.search_full_text(params[:query_text]) if params[:query_text].present?
+    @pagy, @tweets = pagy(tweets.order(created_at: :desc, id: :desc))
   end
 
   # GET /tweets/1 or /tweets/1.json
